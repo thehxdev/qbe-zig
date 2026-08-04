@@ -1,0 +1,16 @@
+.{
+    .name = .qbe,
+    .version = "1.3.0",
+    .minimum_zig_version = "0.17.0-dev.1525+91c6d8a09",
+    .fingerprint = 0xc0614787678970e3,
+    .dependencies = .{
+        .qbe = .{
+            .url = "https://c9x.me/compile/release/qbe-1.3.tar.xz",
+            .hash = "N-V-__8AAF7uGQCeaBV7O8NPgHAzCbC6GpwwTGYWeiLsoLzz",
+        },
+    },
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+    },
+}

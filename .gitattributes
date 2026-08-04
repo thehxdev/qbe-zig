@@ -1,0 +1,6 @@
+* text=auto
+
+*.zig       text
+*.zon       text
+README      text
+LICENSE     text
