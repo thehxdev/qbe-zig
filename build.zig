@@ -38,10 +38,9 @@ pub fn build(b: *std.Build) void {
         }
     };
 
-    // QBE uses a file named `config.h` to read this macro.
-    // But I didn't wanted to create a file during the build.
-    // So I define the macro here and create an empty `config.h`
-    // file later and add it to the include path. Problem solved!
+    // This is a workaround for `config.h file not found` compiler error.
+    // QBE uses `config.h` file to read `Deftgt` macro. So I defined the
+    // macro here and added an empty `config.h` file to include path.
     module.addCMacro("Deftgt", qbe_target);
     const qbe_empty_config = b.addWriteFile("config.h", "");
     module.addIncludePath(qbe_empty_config.getDirectory());
