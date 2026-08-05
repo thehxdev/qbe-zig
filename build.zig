@@ -1,6 +1,7 @@
 const std = @import("std");
 
 pub fn build(b: *std.Build) void {
+    const static = b.option(bool, "static", "build QBE as a static executable") orelse false;
     const upstream = b.dependency("qbe", .{});
 
     const target = b.standardTargetOptions(.{});
@@ -48,6 +49,7 @@ pub fn build(b: *std.Build) void {
     const exe = b.addExecutable(.{
         .name = "qbe",
         .root_module = module,
+        .linkage = if (static) .static else .dynamic,
     });
     b.installArtifact(exe);
 
