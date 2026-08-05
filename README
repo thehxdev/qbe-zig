@@ -1,3 +1,7 @@
 * QBE
   Build QBE compiler backend with Zig build system.
   URL: https://c9x.me/compile/
+
+* Build
+  $ zig build -Doptimize=fast
+  To build as a static executable, append `-Dstatic=true` flag to the command above.
